@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyPortfolio - Create Your Professional CV</title>
+    <!-- Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <script src="i18n.js"></script>
+</head>
+
+<body>
+    <!-- Background Slideshow -->
+    <div class="bg-slider" id="bgSlider"></div>
+    <div class="bg-overlay"></div>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-content">
+            <div class="sidebar-header" data-i18n="indexExplore">Explore</div>
+            <ul class="nav-links">
+                <li><button onclick="openModal('how-it-works')"><span data-i18n="indexHow">How It Works</span></button></li>
+                <li><button onclick="openModal('features')"><span data-i18n="indexFeatures">Features</span></button></li>
+                <li><button onclick="openModal('support')"><span data-i18n="indexSupport">Support</span></button></li>
+                <li><button onclick="openModal('privacy')"><span data-i18n="modalPrivTitle">Privacy & Security</span></button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hamburger Menu Toggle -->
+    <button id="toggleSidebar" class="toggle-btn" aria-label="Toggle Menu">
+        <svg fill="currentColor" viewBox="0 0 24 24" width="28" height="28">
+            <path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z" />
+        </svg>
+    </button>
+
+    <!-- Main Hero Content -->
+    <main class="hero">
+        <div class="glass-card">
+            <h1><span data-i18n="indexWelcome">Welcome to </span><span>MyPortfolio</span></h1>
+            <p class="subtitle" data-i18n="indexSubtitle">The fastest, most elegant way to build and manage your professional ATS-friendly resumes
+                in minutes.</p>
+
+            <div class="action-buttons">
+                <a href="create.html" class="btn-primary">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 5v14m-7-7h14" />
+                    </svg>
+                    <span data-i18n="indexCreateBtn">Create Portfolio</span>
+                </a>
+                <a href="portfolios.html" class="btn-secondary">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M12 8v8m-4-4h8" />
+                    </svg>
+                    <span data-i18n="indexChooseBtn">Choose Portfolio</span>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p><strong>MyPortfolio</strong> &copy; 2025 EDDNOUB ALI. <span data-i18n="indexRights">All Rights Reserved.</span></p>
+    </footer>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModals()"></div>
+
+    <div class="modal" id="modal-how-it-works">
+        <button class="modal-close" onclick="closeModals()">✕</button>
+        <h2 data-i18n="modalHowTitle">How It Works ✨</h2>
+        <p data-i18n="modalHowP">Creating your professional ATS-friendly resume is incredibly easy:</p>
+        <ol style="text-align: left; margin: 15px 0 15px 25px; line-height: 1.8; color: #cbd5e1;">
+            <li><strong data-i18n="modalHowLi1">Click "Create Portfolio" to start.</strong></li>
+            <li data-i18n="modalHowLi2">Fill in your personal, educational, and professional details.</li>
+            <li data-i18n="modalHowLi3">The system instantly builds a clean, organized CV.</li>
+            <li data-i18n="modalHowLi4">Download it natively as a PDF and ready to send!</li>
+        </ol>
+    </div>
+
+    <div class="modal" id="modal-features">
+        <button class="modal-close" onclick="closeModals()">✕</button>
+        <h2 data-i18n="modalFeatTitle">Features 🚀</h2>
+        <ul style="text-align: left; margin: 15px 0 15px 25px; line-height: 1.8; color: #cbd5e1;">
+            <li data-i18n="modalFeatLi1"><strong>ATS-Optimized:</strong> Clean semantic layout robots can read.</li>
+            <li data-i18n="modalFeatLi2"><strong>100% Free & Local:</strong> Your data is saved securely in your browser.</li>
+            <li data-i18n="modalFeatLi3"><strong>Blazing Fast:</strong> No accounts, no waiting, instant PDF exports.</li>
+            <li data-i18n="modalFeatLi4"><strong>Multi-CV Management:</strong> Build and save multiple versions of your resume.</li>
+        </ul>
+    </div>
+
+    <div class="modal" id="modal-support">
+        <button class="modal-close" onclick="closeModals()">✕</button>
+        <h2 data-i18n="modalSupTitle">Support 💬</h2>
+        <p data-i18n="modalSupP">If you face any issues or have suggestions to improve MyPortfolio, we're here to help!</p>
+        <p style="margin-top: 15px; color: #cbd5e1;">
+            <strong>Email:</strong> [eddnoubali@gmail.com]<br>
+            <strong>Developer:</strong> <a href="https://www.linkedin.com/in/ali-eddnoub-1b2631375" target="_blank" rel="noopener noreferrer" style="color: #38bdf8; text-decoration: none; font-weight: bold;">EDDNOUB ALI</a>
+        </p>
+    </div>
+
+    <div class="modal" id="modal-privacy">
+        <button class="modal-close" onclick="closeModals()">✕</button>
+        <h2 data-i18n="modalPrivTitle">Privacy & Security 🛡️</h2>
+        <p data-i18n="modalPrivP" style="line-height: 1.8; color: #cbd5e1;">Your data is 100% private. All information is saved ONLY in your browser's local storage. No data is sent to any server.</p>
+    </div>
+
+    <script>
+        // Sidebar Toggle Logic
+        const sidebar = document.getElementById('sidebar');
+        const toggleBtn = document.getElementById('toggleSidebar');
+        let isSidebarOpen = false;
+
+        function openModal(id) {
+            sidebar.classList.remove('open');
+            toggleBtn.classList.remove('active');
+            isSidebarOpen = false;
+            document.getElementById('modalOverlay').classList.add('active');
+            document.getElementById('modal-' + id).classList.add('active');
+        }
+
+        function closeModals() {
+            document.getElementById('modalOverlay').classList.remove('active');
+            document.querySelectorAll('.modal').forEach(m => m.classList.remove('active'));
+        }
+
+        toggleBtn.addEventListener('click', () => {
+            isSidebarOpen = !isSidebarOpen;
+            if (isSidebarOpen) {
+                sidebar.classList.add('open');
+                toggleBtn.classList.add('active');
+            } else {
+                sidebar.classList.remove('open');
+                toggleBtn.classList.remove('active');
+            }
+        });
+
+        // Background Slider Logic
+        const images = [
+            'images/img-test1.png',
+            'images/img-test2.png',
+            'images/img-test3.jpg'
+        ];
+
+        const bgSlider = document.getElementById('bgSlider');
+        let currentImageIndex = 0;
+
+        function updateBackground() {
+            bgSlider.style.backgroundImage = `url('${images[currentImageIndex]}')`;
+            currentImageIndex = (currentImageIndex + 1) % images.length;
+        }
+
+        // Init slideshow
+        updateBackground();
+        setInterval(updateBackground, 5000);
+    </script>
+</body>
+
+</html>

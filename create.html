@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Portfolio</title>
+    <!-- Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="create.css">
+    <script src="i18n.js"></script>
+    <style>
+        /* RTL Overrides */
+        .rtl-mode .back-home-btn { right: 20px; left: auto; }
+        .rtl-mode .lang-switcher { left: 20px; right: auto; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-home-btn" data-i18n="backHome" style="position: absolute; top: 20px; left: 20px; padding: 10px 20px; background: rgba(255,255,255,0.05); color: #fff; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 8px; transition: all 0.3s ease;">
+        &#8592; Back to Home
+    </a>
+    
+    <h1 data-i18n="createTitle">Create Your Portfolio</h1>
+    <form id="portfolioForm" class="form">
+        <fieldset>
+            <legend data-i18n="legPersonal">Personal Information</legend>
+            <div class="form-group">
+                <label for="nom"><span data-i18n="lblName">Name*:</span> <span class="required-star">*</span></label>
+                <input type="text" id="nom" name="nom" data-i18n-placeholder="phName" placeholder="First Name" required>
+            </div>
+            <div class="form-group">
+                <label for="prenom"><span data-i18n="lblLast">Last Name*:</span> <span class="required-star">*</span></label>
+                <input type="text" id="prenom" name="prenom" data-i18n-placeholder="phLast" placeholder="Family Name" required>
+            </div>
+            <div class="form-group">
+                <label for="jobTitle"><span data-i18n="lblJob">Job Title*:</span> <span class="required-star">*</span></label>
+                <input type="text" id="jobTitle" name="jobTitle" data-i18n-placeholder="phJob" placeholder="e.g. Full Stack Developer" required>
+            </div>
+            <div class="form-group">
+                <label for="res"><span data-i18n="lblSummary">Professional Summary (Profil)*:</span> <span class="required-star">*</span></label>
+                <textarea id="res" name="res" data-i18n-placeholder="phSummary" placeholder="Professional details about your background..." rows="4" style="width: 100%; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-family: inherit;" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="email"><span data-i18n="lblEmail">Email*:</span> <span class="required-star">*</span></label>
+                <input type="email" id="email" name="email" data-i18n-placeholder="phEmail" placeholder="example@gmail.com" required>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend data-i18n="legContact">Contact Information</legend>
+            <div class="form-group">
+                <div class="label-header">
+                    <label for="tel" data-i18n="lblPhone">Phone:</label>
+                    <label class="na-label"><input type="checkbox" class="na-checkbox" data-target="tel"> <span data-i18n="chkNA">Not available</span></label>
+                </div>
+                <input type="text" id="tel" name="tel" data-i18n-placeholder="phPhone" placeholder="0612345678">
+            </div>
+            <div class="form-group">
+                <div class="label-header">
+                    <label for="linkedin" data-i18n="lblLinkedIn">LinkedIn:</label>
+                    <label class="na-label"><input type="checkbox" class="na-checkbox" data-target="linkedin"> <span data-i18n="chkNA">Not available</span></label>
+                </div>
+                <input type="url" id="linkedin" name="linkedin" data-i18n-placeholder="phLinkedin" placeholder="https://linkedin.com/in/johndoe">
+            </div>
+            <div class="form-group">
+                <div class="label-header">
+                    <label for="address" data-i18n="lblAddress">Address:</label>
+                    <label class="na-label"><input type="checkbox" class="na-checkbox" data-target="address"> <span data-i18n="chkNA">Not available</span></label>
+                </div>
+                <input type="text" id="address" name="address" data-i18n-placeholder="phAddress" placeholder="123 Main St, City, Country">
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend data-i18n="legBackground">Background Information</legend>
+            
+            <div class="form-group">
+                <div class="label-header">
+                    <label data-i18n="lblEdu">Education:</label>
+                    <label class="na-label"><input type="checkbox" class="na-checkbox" data-target="edu-wrapper"> <span data-i18n="chkNA">Not available</span></label>
+                </div>
+                <div id="edu-wrapper">
+                    <div id="edu-group" class="dynamic-group">
+                        <!-- Items rendered by JS -->
+                    </div>
+                    <button type="button" class="add-btn" id="add-edu-btn" data-i18n="btnAddEdu">+ Add Education</button>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <div class="label-header">
+                    <label data-i18n="lblSkills">Skills:</label>
+                    <label class="na-label"><input type="checkbox" class="na-checkbox" data-target="skill-wrapper"> <span data-i18n="chkNA">Not available</span></label>
+                </div>
+                <div id="skill-wrapper">
+                    <div id="skill-group" class="dynamic-group">
+                        <!-- Items rendered by JS -->
+                    </div>
+                    <button type="button" class="add-btn" id="add-skill-btn" data-i18n="btnAddSkill">+ Add Skill</button>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <div class="label-header">
+                    <label data-i18n="lblExp">Experience:</label>
+                    <label class="na-label"><input type="checkbox" class="na-checkbox" data-target="exp-wrapper"> <span data-i18n="chkNA">Not available</span></label>
+                </div>
+                <div id="exp-wrapper">
+                    <div id="exp-group" class="dynamic-group">
+                        <!-- Items rendered by JS -->
+                    </div>
+                    <button type="button" class="add-btn" id="add-exp-btn" data-i18n="btnAddExp">+ Add Experience</button>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend data-i18n="legAdditional">Additional Information</legend>
+            <div class="form-group">
+                <div class="label-header">
+                    <label data-i18n="lblLanguages">Languages:</label>
+                    <label class="na-label"><input type="checkbox" class="na-checkbox" data-target="languages-group"> <span data-i18n="chkNA">Not available</span></label>
+                </div>
+                <div class="checkbox-group" id="languages-group">
+                    <input type="checkbox" id="arabe" name="arabe"> <label for="arabe" data-i18n="lblAr">Arabic</label>
+                    <input type="checkbox" id="francais" name="francais"> <label for="francais" data-i18n="lblFr">French</label>
+                    <input type="checkbox" id="anglais" name="anglais"> <label for="anglais" data-i18n="lblEn">English</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="cvLang" data-i18n="cvLangLabel">CV Default Language:</label>
+                <select id="cvLang" name="cvLang" style="width:100%; padding:10px; border:1px solid rgba(255,255,255,0.1); border-radius:8px; background:rgba(0,0,0,0.3); color:#fff; font-family:inherit;">
+                    <option value="en">English (EN)</option>
+                    <option value="fr">Français (FR)</option>
+                    <option value="ar">العربية (AR)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <div class="label-header">
+                    <label for="profilePicture" data-i18n="lblProfilePic">Profile Picture:</label>
+                    <label class="na-label"><input type="checkbox" class="na-checkbox" data-target="profilePicture"> <span data-i18n="chkNA">Not available</span></label>
+                </div>
+                <input type="file" id="profilePicture" name="profilePicture" accept="image/*">
+            </div>
+        </fieldset>
+
+        <br>
+        <button type="button" id="saveBtn" data-i18n="btnSaveSubmit">Create Portfolio</button>
+    </form>
+    <script src="create.js"></script>
+</body>
+</html>

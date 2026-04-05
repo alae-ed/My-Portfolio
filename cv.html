@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATS Resume</title>
+    <!-- Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Outfit', Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f6f8;
+            color: #212529;
+            line-height: 1.4;
+        }
+        .a4-container {
+            width: 800px;
+            max-width: 100%;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            box-sizing: border-box;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #333;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        .header-text {
+            flex: 1;
+        }
+        h1 {
+            margin: 0 0 5px 0;
+            font-size: 32px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #111;
+        }
+        .title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 12px;
+        }
+        .contact-info {
+            font-size: 14px;
+            color: #444;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+        .contact-info > span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .contact-info > span:not(:last-child)::after {
+            content: "|";
+            margin-left: 12px;
+            color: #ccc;
+        }
+        .profile-pic {
+            width: 110px;
+            height: 110px;
+            border-radius: 4px;
+            object-fit: cover;
+            display: none;
+            margin-left: 30px;
+        }
+        
+        .section {
+            margin-bottom: 20px;
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #111;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+            margin-top: 0;
+        }
+        
+        .item-block {
+            margin-bottom: 15px;
+        }
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 5px;
+        }
+        .item-title {
+            font-weight: bold;
+            font-size: 16px;
+            color: #222;
+            margin: 0;
+        }
+        .item-date {
+            font-size: 14px;
+            color: #666;
+            font-style: italic;
+        }
+        .item-desc {
+            font-size: 14.5px;
+            white-space: pre-wrap;
+            margin: 0;
+            color: #444;
+            padding-left: 15px;
+            border-left: 2px solid #eee;
+        }
+        
+        .skills-list, .lang-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .skills-list li, .lang-list li {
+            font-size: 14px;
+            background: #eee;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .controls {
+            max-width: 850px;
+            margin: 0 auto 20px auto;
+            display: flex;
+            gap: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 15px;
+            font-weight: bold;
+            color: white;
+            background-color: #3498db;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: 0.2s ease;
+        }
+        button:hover { background-color: #2980b9; }
+        #deleteBtn { background-color: #e74c3c; }
+        #deleteBtn:hover { background-color: #c0392b; }
+        #printBtn { background-color: #2ecc71; }
+        #printBtn:hover { background-color: #27ae60; }
+
+        @media print {
+            body { padding: 0; background: #fff; }
+            .a4-container { box-shadow: none; max-width: 100%; padding: 0; }
+            .controls { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="controls">
+        <button id="homeBtn" onclick="window.location.href='index.html'" style="background-color: #7f8c8d; color: #fff;">&#8592; Home</button>
+        <button id="editBtn">Edit Portfolio</button>
+        <button id="downloadPdfBtn" data-i18n="cvDownBtn">Download PDF</button>
+        <button id="deleteBtn" data-i18n="cvDeleteBtn">Delete Portfolio</button>
+        
+        <div class="cv-lang-switches" style="margin-left: auto; display: flex; gap: 8px; align-items: center;">
+            <span style="color: white; font-weight: bold; margin-left:15px; font-family:'Outfit';">CV Lang:</span>
+            <button onclick="setGlobalLanguage('en', false)" style="background-color: #2c3e50; padding: 8px 12px;">EN</button>
+            <button onclick="setGlobalLanguage('fr', false)" style="background-color: #2c3e50; padding: 8px 12px;">FR</button>
+            <button onclick="setGlobalLanguage('ar', false)" style="background-color: #2c3e50; padding: 8px 12px;">عربي</button>
+        </div>
+    </div>
+
+    <div class="a4-container" id="resume-content">
+        <header>
+            <div class="header-text">
+                <h1 id="portfolioName">Name</h1>
+                <div class="title" id="jobTitleDisplay">Professional Title</div>
+                <div class="contact-info" id="contact-bar">
+                    <span id="tel-wrapper" style="display:none;"><strong style="color:#333;" data-i18n="cvPhone">Phone:</strong> <span id="tel"></span></span>
+                    <span id="email-wrapper" style="display:none;"><strong style="color:#333;" data-i18n="cvEmail">Email:</strong> <span id="email"></span></span>
+                    <span id="linkedin-wrapper" style="display:none;"><strong style="color:#333;" data-i18n="cvLinkedin">LinkedIn:</strong> <span id="linkedin"></span></span>
+                    <span id="address-wrapper" style="display:none;"><strong style="color:#333;" data-i18n="cvLocation">Location:</strong> <span id="address"></span></span>
+                </div>
+            </div>
+            <img id="profilePicture" class="profile-pic" alt="Profile Picture">
+        </header>
+
+        <div class="section" id="summary-section" style="display:none;">
+            <h2 class="section-title" data-i18n="cvSummary">Professional Summary</h2>
+            <div id="resDisplay" class="border-accent" style="font-size: 14.5px; color: #444; white-space: pre-wrap; padding-left: 15px; border-left: 2px solid #eee;"></div>
+        </div>
+
+        <div class="section" id="exp-section" style="display:none;">
+            <h2 class="section-title" data-i18n="cvExp">Professional Experience</h2>
+            <div id="exp-display"></div>
+        </div>
+
+        <div class="section" id="edu-section" style="display:none;">
+            <h2 class="section-title" data-i18n="cvEdu">Education</h2>
+            <div id="edu-display"></div>
+        </div>
+
+        <div class="section" id="skills-section" style="display:none;">
+            <h2 class="section-title" data-i18n="cvSkills">Skills & Competences</h2>
+            <ul class="skills-list" id="competence-display"></ul>
+        </div>
+
+        <div class="section" id="lang-section" style="display:none;">
+            <h2 class="section-title" data-i18n="cvLang">Languages</h2>
+            <ul class="lang-list" id="langues-display"></ul>
+        </div>
+    </div>
+
+    <!-- Include html2pdf.js for native client-side PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="i18n.js"></script>
+    <script src="cv.js"></script>
+</body>
+</html>
