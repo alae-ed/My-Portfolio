@@ -19,10 +19,82 @@
         &#8592; Back to Home
     </a>
     
-    <h1 data-i18n="createTitle">Create Your Portfolio</h1>
+    <div style="display: flex; justify-content: center; align-items: center; gap: 15px; flex-wrap: wrap; margin-top: 20px;">
+        <h1 data-i18n="createTitle" style="margin: 0;">Create Your Portfolio</h1>
+        <span style="background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(236, 72, 153, 0.2)); color: #f472b6; border: 1px solid rgba(236, 72, 153, 0.5); padding: 5px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 0 15px rgba(236, 72, 153, 0.2);">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5 4 4"/><path d="M13 14l6-6a2 2 0 0 0-3-3l-6 6"/><path d="m9 22 9-9"/><path d="m2 22 3-3"/><path d="m4 16 3-3"/><path d="m16 4 3-3"/><path d="m20 8 3-3"/></svg>
+            <span data-i18n="badgeAIPowered">AI-Powered</span>
+        </span>
+    </div>
     <form id="portfolioForm" class="form">
+        <fieldset style="border-color: #a855f7; box-shadow: inset 0 0 10px rgba(168, 85, 247, 0.1);">
+            <legend style="color: #a855f7; display: flex; align-items: center; gap: 6px;"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span data-i18n="legSettings">Resume Settings</span></legend>
+            <div class="form-group" style="margin-bottom: 0;">
+                <label for="cvLang" data-i18n="cvLangLabel">CV Default Language:</label>
+                <select id="cvLang" name="cvLang" style="width:100%; padding:10px; border:1px solid rgba(168, 85, 247, 0.4); border-radius:8px; background:rgba(0,0,0,0.3); color:#fff; font-family:inherit; margin-bottom: 5px;">
+                    <option value="en">English (EN)</option>
+                    <option value="fr">Français (FR)</option>
+                    <option value="ar">العربية (AR)</option>
+                </select>
+                <small style="color: #cbd5e1; font-size: 0.8em; display: block;" data-i18n="cvLangHint">This language will be used for AI generation and the final PDF outline.</small>
+            </div>
+
+            <!-- Template Picker -->
+            <div class="form-group" style="margin-bottom: 0; margin-top: 18px;">
+                <label data-i18n="lblTemplate">CV Template:</label>
+                <div class="template-picker" id="template-picker">
+                    <label class="tpl-pick-card tpl-pick-active" data-tpl="classic">
+                        <input type="radio" name="selectedTemplate" value="classic" checked style="display:none;">
+                        <div class="mini-pick mini-pick-classic">
+                            <div class="mp-header"><div class="mp-name"></div><div class="mp-title"></div></div>
+                            <div class="mp-body">
+                                <div class="mp-section"></div>
+                                <div class="mp-line"></div><div class="mp-line s"></div>
+                                <div class="mp-section" style="margin-top:5px"></div>
+                                <div class="mp-line"></div><div class="mp-line s"></div>
+                            </div>
+                        </div>
+                        <span class="tpl-pick-label" data-i18n="tplClassic">Classic</span>
+                    </label>
+                    <label class="tpl-pick-card" data-tpl="modern">
+                        <input type="radio" name="selectedTemplate" value="modern" style="display:none;">
+                        <div class="mini-pick mini-pick-modern">
+                            <div class="mp-header-dark"><div class="mp-name-w"></div></div>
+                            <div class="mp-body">
+                                <div class="mp-section-blue"></div>
+                                <div class="mp-line blue"></div><div class="mp-line blue s"></div>
+                                <div class="mp-section-blue" style="margin-top:5px"></div>
+                                <div style="display:flex;gap:3px;margin-top:3px">
+                                    <div class="mp-pill"></div><div class="mp-pill"></div><div class="mp-pill"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="tpl-pick-label" data-i18n="tplModern">Modern</span>
+                    </label>
+                    <label class="tpl-pick-card" data-tpl="executive">
+                        <input type="radio" name="selectedTemplate" value="executive" style="display:none;">
+                        <div class="mini-pick mini-pick-executive">
+                            <div class="mp-header-gold"><div class="mp-name"></div></div>
+                            <div class="mp-body">
+                                <div class="mp-section-gold"></div>
+                                <div class="mp-line"></div><div class="mp-line s"></div>
+                                <div class="mp-section-gold" style="margin-top:5px"></div>
+                                <div style="display:flex;gap:3px;margin-top:3px">
+                                    <div class="mp-pill-gold"></div><div class="mp-pill-gold"></div><div class="mp-pill-gold"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="tpl-pick-label" data-i18n="tplExecutive">Executive</span>
+                    </label>
+                </div>
+            </div>
+        </fieldset>
+
         <fieldset>
-            <legend data-i18n="legPersonal">Personal Information</legend>
+            <legend style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                <span data-i18n="legPersonal">Personal Information</span>
+                <button type="button" class="ai-section-btn" data-section="personal" title="Auto-fill with AI" style="background: linear-gradient(135deg, #a855f7, #ec4899); color: white; border: none; padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 0.8em; font-weight: bold; display: flex; align-items: center; gap: 4px; line-height: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5 4 4"/><path d="M13 14l6-6a2 2 0 0 0-3-3l-6 6"/><path d="m9 22 9-9"/><path d="m2 22 3-3"/><path d="m4 16 3-3"/><path d="m16 4 3-3"/><path d="m20 8 3-3"/></svg><span data-i18n="btnAutoFill">Auto-fill</span></button>
+            </legend>
             <div class="form-group">
                 <label for="nom"><span data-i18n="lblName">Name*:</span> <span class="required-star">*</span></label>
                 <input type="text" id="nom" name="nom" data-i18n-placeholder="phName" placeholder="First Name" required>
@@ -36,8 +108,11 @@
                 <input type="text" id="jobTitle" name="jobTitle" data-i18n-placeholder="phJob" placeholder="e.g. Full Stack Developer" required>
             </div>
             <div class="form-group">
-                <label for="res"><span data-i18n="lblSummary">Professional Summary (Profil)*:</span> <span class="required-star">*</span></label>
-                <textarea id="res" name="res" data-i18n-placeholder="phSummary" placeholder="Professional details about your background..." rows="4" style="width: 100%; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-family: inherit;" required></textarea>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+                    <label for="res" style="margin: 0;"><span data-i18n="lblSummary">Professional Summary (Profil)*:</span> <span class="required-star">*</span></label>
+                    <button type="button" class="ai-btn" id="ai-summary-btn" title="Write with AI" style="background: linear-gradient(135deg, #a855f7, #ec4899); color: white; border: none; padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 0.8em; font-weight: bold; display: flex; align-items: center; gap: 4px;"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5 4 4"/><path d="M13 14l6-6a2 2 0 0 0-3-3l-6 6"/><path d="m9 22 9-9"/><path d="m2 22 3-3"/><path d="m4 16 3-3"/><path d="m16 4 3-3"/><path d="m20 8 3-3"/></svg><span data-i18n="btnAI">AI Draft</span></button>
+                </div>
+                <textarea id="res" name="res" data-i18n-placeholder="phSummary" placeholder="Professional details about your background..." rows="4" style="width: 100%; border: 1px solid rgba(255,255,255,0.2); border-radius: 4px; padding: 8px; font-family: inherit; background: rgba(0,0,0,0.2); color: #fff;" required></textarea>
             </div>
             <div class="form-group">
                 <label for="email"><span data-i18n="lblEmail">Email*:</span> <span class="required-star">*</span></label>
@@ -46,7 +121,10 @@
         </fieldset>
 
         <fieldset>
-            <legend data-i18n="legContact">Contact Information</legend>
+            <legend style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                <span data-i18n="legContact">Contact Information</span>
+                <button type="button" class="ai-section-btn" data-section="contact" title="Auto-fill with AI" style="background: linear-gradient(135deg, #a855f7, #ec4899); color: white; border: none; padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 0.8em; font-weight: bold; display: flex; align-items: center; gap: 4px; line-height: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5 4 4"/><path d="M13 14l6-6a2 2 0 0 0-3-3l-6 6"/><path d="m9 22 9-9"/><path d="m2 22 3-3"/><path d="m4 16 3-3"/><path d="m16 4 3-3"/><path d="m20 8 3-3"/></svg><span data-i18n="btnAutoFill">Auto-fill</span></button>
+            </legend>
             <div class="form-group">
                 <div class="label-header">
                     <label for="tel" data-i18n="lblPhone">Phone:</label>
@@ -71,7 +149,10 @@
         </fieldset>
 
         <fieldset>
-            <legend data-i18n="legBackground">Background Information</legend>
+            <legend style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                <span data-i18n="legBackground">Background Information</span>
+                <button type="button" class="ai-section-btn" data-section="background" title="Auto-fill with AI" style="background: linear-gradient(135deg, #a855f7, #ec4899); color: white; border: none; padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 0.8em; font-weight: bold; display: flex; align-items: center; gap: 4px; line-height: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5 4 4"/><path d="M13 14l6-6a2 2 0 0 0-3-3l-6 6"/><path d="m9 22 9-9"/><path d="m2 22 3-3"/><path d="m4 16 3-3"/><path d="m16 4 3-3"/><path d="m20 8 3-3"/></svg><span data-i18n="btnAutoFill">Auto-fill</span></button>
+            </legend>
             
             <div class="form-group">
                 <div class="label-header">
@@ -118,22 +199,81 @@
             <div class="form-group">
                 <div class="label-header">
                     <label data-i18n="lblLanguages">Languages:</label>
-                    <label class="na-label"><input type="checkbox" class="na-checkbox" data-target="languages-group"> <span data-i18n="chkNA">Not available</span></label>
+                    <label class="na-label"><input type="checkbox" class="na-checkbox" data-target="languages-section-wrapper"> <span data-i18n="chkNA">Not available</span></label>
                 </div>
-                <div class="checkbox-group" id="languages-group">
-                    <input type="checkbox" id="arabe" name="arabe"> <label for="arabe" data-i18n="lblAr">Arabic</label>
-                    <input type="checkbox" id="francais" name="francais"> <label for="francais" data-i18n="lblFr">French</label>
-                    <input type="checkbox" id="anglais" name="anglais"> <label for="anglais" data-i18n="lblEn">English</label>
+                <div id="languages-section-wrapper">
+                    <!-- Preset language cards -->
+                    <div class="lang-cards-grid" id="preset-langs">
+                        <!-- Arabic -->
+                        <div class="lang-card" id="lang-card-arabe">
+                            <div class="lang-card-header">
+                                <label class="lang-toggle-label">
+                                    <input type="checkbox" id="arabe" name="arabe" class="lang-checkbox">
+                                    <span class="lang-toggle-slider"></span>
+                                </label>
+                                <span class="lang-flag">🇸🇦</span>
+                                <span class="lang-name" data-i18n="lblAr">Arabic</span>
+                            </div>
+                            <div class="lang-proficiency" id="prof-arabe" style="display:none;">
+                                <select class="proficiency-select" id="prof-select-arabe" name="prof-arabe">
+                                    <option value="Beginner" data-i18n-opt="profBeginner">Beginner</option>
+                                    <option value="Intermediate" data-i18n-opt="profIntermediate">Intermediate</option>
+                                    <option value="Advanced" data-i18n-opt="profAdvanced">Advanced</option>
+                                    <option value="Fluent" data-i18n-opt="profFluent">Fluent</option>
+                                    <option value="Native" data-i18n-opt="profNative" selected>Native</option>
+                                </select>
+                            </div>
+                        </div>
+                        <!-- French -->
+                        <div class="lang-card" id="lang-card-francais">
+                            <div class="lang-card-header">
+                                <label class="lang-toggle-label">
+                                    <input type="checkbox" id="francais" name="francais" class="lang-checkbox">
+                                    <span class="lang-toggle-slider"></span>
+                                </label>
+                                <span class="lang-flag">🇫🇷</span>
+                                <span class="lang-name" data-i18n="lblFr">French</span>
+                            </div>
+                            <div class="lang-proficiency" id="prof-francais" style="display:none;">
+                                <select class="proficiency-select" id="prof-select-francais" name="prof-francais">
+                                    <option value="Beginner" data-i18n-opt="profBeginner">Beginner</option>
+                                    <option value="Intermediate" data-i18n-opt="profIntermediate">Intermediate</option>
+                                    <option value="Advanced" data-i18n-opt="profAdvanced">Advanced</option>
+                                    <option value="Fluent" data-i18n-opt="profFluent" selected>Fluent</option>
+                                    <option value="Native" data-i18n-opt="profNative">Native</option>
+                                </select>
+                            </div>
+                        </div>
+                        <!-- English -->
+                        <div class="lang-card" id="lang-card-anglais">
+                            <div class="lang-card-header">
+                                <label class="lang-toggle-label">
+                                    <input type="checkbox" id="anglais" name="anglais" class="lang-checkbox">
+                                    <span class="lang-toggle-slider"></span>
+                                </label>
+                                <span class="lang-flag">🇬🇧</span>
+                                <span class="lang-name" data-i18n="lblEn">English</span>
+                            </div>
+                            <div class="lang-proficiency" id="prof-anglais" style="display:none;">
+                                <select class="proficiency-select" id="prof-select-anglais" name="prof-anglais">
+                                    <option value="Beginner" data-i18n-opt="profBeginner">Beginner</option>
+                                    <option value="Intermediate" data-i18n-opt="profIntermediate">Intermediate</option>
+                                    <option value="Advanced" data-i18n-opt="profAdvanced">Advanced</option>
+                                    <option value="Fluent" data-i18n-opt="profFluent" selected>Fluent</option>
+                                    <option value="Native" data-i18n-opt="profNative">Native</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Custom languages added dynamically -->
+                    <div id="custom-langs-group"></div>
+
+                    <!-- Add custom language button -->
+                    <button type="button" class="add-btn" id="add-lang-btn" data-i18n="btnAddLang">+ Add Language</button>
                 </div>
             </div>
-            <div class="form-group">
-                <label for="cvLang" data-i18n="cvLangLabel">CV Default Language:</label>
-                <select id="cvLang" name="cvLang" style="width:100%; padding:10px; border:1px solid rgba(255,255,255,0.1); border-radius:8px; background:rgba(0,0,0,0.3); color:#fff; font-family:inherit;">
-                    <option value="en">English (EN)</option>
-                    <option value="fr">Français (FR)</option>
-                    <option value="ar">العربية (AR)</option>
-                </select>
-            </div>
+
             <div class="form-group">
                 <div class="label-header">
                     <label for="profilePicture" data-i18n="lblProfilePic">Profile Picture:</label>
@@ -146,6 +286,29 @@
         <br>
         <button type="button" id="saveBtn" data-i18n="btnSaveSubmit">Create Portfolio</button>
     </form>
-    <script src="create.js"></script>
+
+    <!-- AI Modal -->
+    <div id="aiModal" class="modal-overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); z-index: 1000; justify-content: center; align-items: center;">
+        <div class="modal-content" style="background: #1a1a2e; padding: 25px; border-radius: 12px; width: 90%; max-width: 500px; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            <h3 style="margin-top: 0; color: #fff; display: flex; align-items: center; gap: 8px;"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5 4 4"/><path d="M13 14l6-6a2 2 0 0 0-3-3l-6 6"/><path d="m9 22 9-9"/><path d="m2 22 3-3"/><path d="m4 16 3-3"/><path d="m16 4 3-3"/><path d="m20 8 3-3"/></svg> <span id="aiModalTitle" data-i18n="aiModalTitleText">AI Assistant</span></h3>
+            <p id="aiModalHint" style="color: #ccc; font-size: 0.9em; margin-bottom: 15px;" data-i18n="aiModalHintText">Enter brief points about your experience or summary, and AI will rewrite them professionally.</p>
+            <textarea id="aiInputText" rows="4" placeholder="E.g., I worked in company X for 2 years using React and improved performance..." style="width: 100%; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; padding: 10px; color: #fff; font-family: inherit; margin-bottom: 10px;"></textarea>
+            
+            <p style="font-size: 0.85em; color: #a855f7; margin-top: 0; margin-bottom: 15px; font-style: italic;" data-i18n="aiLangNote">✨ Tip: Write in any language you prefer! The AI will automatically translate and adapt it to match your CV language.</p>
+
+            <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                <button type="button" id="closeAiModalBtn" style="background: rgba(255,255,255,0.1); color: #fff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;" data-i18n="btnCancel">Cancel</button>
+                <button type="button" id="generateAiBtn" style="background: linear-gradient(135deg, #a855f7, #ec4899); color: #fff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: bold; display: flex; align-items: center; gap: 5px;">
+                    <span id="aiBtnText" data-i18n="btnGenerate">Generate</span>
+                    <span id="aiLoader" style="display: none; border: 2px solid rgba(255,255,255,0.3); border-top: 2px solid #fff; border-radius: 50%; width: 14px; height: 14px; animation: spin 1s linear infinite;"></span>
+                </button>
+            </div>
+            <style>
+                @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+            </style>
+        </div>
+    </div>
+
+    <script src="create.js?v=2"></script>
 </body>
 </html>

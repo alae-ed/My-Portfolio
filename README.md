@@ -1,45 +1,73 @@
-# MyPortfolio – Créateur de CV professionnels optimisés pour les ATS
+# MyPortfolio – AI-Powered ATS-Friendly CV Builder
 
-MyPortfolio est une application web élégante, entièrement hors ligne et côté client, conçue spécialement pour créer et gérer des CV professionnels, optimisés pour les systèmes de suivi des candidatures (ATS). Ce projet repose sur trois piliers : la rapidité, le respect strict de la confidentialité des données et une interface moderne et esthétique, inspirée du style Glassmorphism.
+![MyPortfolio](https://img.shields.io/badge/Status-success) ![License](https://img.shields.io/badge/License-MIT-blue) ![Made with Vanilla JS](https://img.shields.io/badge/Made%20with-Vanilla%20JS-f7df1e)
 
-## Fonctionnalités principales
+**MyPortfolio** is a tool to create, manage and export professional resumes. It has an UI and a powerful AI assistant. This makes your resume look good and work well with Applicant Tracking Systems (ATS).
 
-- **Stockage strictement côté client** : Toutes vos informations personnelles, expériences et compétences restent dans votre navigateur. Elles sont sauvegardées en toute sécurité dans le `localStorage` et ne quittent jamais votre appareil.
-- **Conforme aux ATS** : Les CV générés évitent les éléments graphiques complexes qui pourraient perturber les scanners automatiques et garantir une lecture fiable de vos informations.
-- **Support multilingue (i18n)** : Interface disponible en anglais, français et arabe, avec un basculement automatique en mode droite-à-gauche (RTL) lorsque l’arabe est sélectionné.
-- **Gérez plusieurs CV** : Créez et enregistrez un nombre illimité de profils, chacun adapté à un poste ou secteur spécifique.
-- **Génération PDF de qualité** : Utilisation de `html2pdf.js` pour une impression hors ligne précise et fidèle à l’écran.
-- **Léger et rapide** : Développé sans frameworks JavaScript lourds, pour un chargement ultra-rapide, même sur des hébergements simples comme GitHub Pages.
+## Key Features
 
-## Structure du projet
+* **AI- Assistant**: The AI assistant helps with writing. It can rewrite bullet points create summaries and fill out CV fields automatically.
+
+* **Premium Templates**: There are styles to choose from, like **Classic** **Modern** and **Executive**. You can switch between them easily without losing any data.
+
+* **Privacy-First (100% Local)**: Your personal information is safe. It is stored in your browsers `localStorage`. Encrypted.
+
+* **Full Internationalization**: **MyPortfolio** supports **English** **French**. *Arabic**. It also switches to Right-To- RTL) layout automatically.
+
+* **ATS-Optimized Resumes**: The resumes are clean and easy for robots to read. This helps recruiters read your CV easily too.
+
+* **High-Fidelity PDF Export**: **MyPortfolio** uses `html2pdf.js` to turn your web-based CV into an A4 PDF document.
+
+* **Multi-CV Management**: You can create, save, edit and delete multiple versions of your resume from one dashboard.
+
+## Project Structure
 
 ```text
-portfolio-test/
-├── index.html          // Page d’accueil présentant les fonctionnalités
-├── index.css           // Styles de la page d’accueil
-├── create.html         // Page du formulaire de création de CV
-├── create.css          // Mise en page du formulaire
-├── create.js           // Logique dynamique des sections et sauvegarde
-├── portfolios.html     // Tableau de bord listant tous les CV enregistrés
-├── portfolios.js       // Récupération et affichage des données depuis localStorage
-├── cv.html             // Aperçu final du CV, prêt à l’impression
-├── cv.js               // Injection des données dans la mise en page A4
-├── i18n.js             // Moteur de traduction avec dictionnaire unifié
-├── images/             // Ressources et médias de l’interface
-└── README.md
+
+my-portfolio/
+
+├── index.html # Landing page
+
+├── create.html # Form. Ai Assistant
+
+├── portfolios.html # Dashboard for saved resumes
+
+├── cv.html # Live CV viewer & template engine
+
+├── i18n.js # Translation engine
+
+├── create.js / cv.js # Core logic and API communication
+
+├── cloudflare-worker.js # Cloudflare proxy for AI
+
+└── README.md # Project documentation
+
 ```
 
-## Comment l’utiliser ?
+## How to Use (No Setup Required)
 
-Ouvrez simplement `index.html` dans un navigateur moderne. Aucune installation, base de données ou configuration d’API n’est nécessaire.
-Cliquez sur **"Créer un portfolio"** pour commencer à remplir votre profil. Vos données sont enregistrées automatiquement au fur et à mesure.
+You can use **MyPortfolio** without any setup.
 
-> **Astuce** : Pour un rendu PDF optimal, utilisez le bouton **"Télécharger en PDF"** plutôt que le raccourci `Ctrl+P` (ou `Cmd+P` sur Mac).
+1. **Clone the repository**. Download it as ZIP.
 
-## Technologies utilisées
-- HTML5 / CSS3 / JavaScript natif (Vanilla JS)
-- FontAwesome & Google Fonts (Outfit)
-- html2pdf.js (pour l’export PDF haute fidélité)
+2. Open `index.html`, in any browser.
+
+3. Click **"Create Portfolio"** and use the AI tools or fill out your data manually.
+
+4. Preview your resume select a template. Hit **"Download PDF"**!
+
+> **Note on AI**: The AI features need a Cloudflare Worker. You must configure the worker URL in `create.js`.
+
+## Built With
+
+* **HTML5 & CSS3**
+
+* **Vanilla JavaScript**
+
+* **Cloudflare Workers**
+
+* **html2pdf.js**
 
 ---
-*Conçu avec soin, pour les développeurs et les candidats qui visent l’excellence.*
+
+*Crafted carefully for developers and candidates aiming for excellence.*

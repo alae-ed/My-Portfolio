@@ -21,10 +21,13 @@
         <div class="sidebar-content">
             <div class="sidebar-header" data-i18n="indexExplore">Explore</div>
             <ul class="nav-links">
-                <li><button onclick="openModal('how-it-works')"><span data-i18n="indexHow">How It Works</span></button></li>
-                <li><button onclick="openModal('features')"><span data-i18n="indexFeatures">Features</span></button></li>
+                <li><button onclick="openModal('how-it-works')"><span data-i18n="indexHow">How It Works</span></button>
+                </li>
+                <li><button onclick="openModal('features')"><span data-i18n="indexFeatures">Features</span></button>
+                </li>
                 <li><button onclick="openModal('support')"><span data-i18n="indexSupport">Support</span></button></li>
-                <li><button onclick="openModal('privacy')"><span data-i18n="modalPrivTitle">Privacy & Security</span></button></li>
+                <li><button onclick="openModal('privacy')"><span data-i18n="modalPrivTitle">Privacy &
+                            Security</span></button></li>
             </ul>
         </div>
     </nav>
@@ -40,7 +43,8 @@
     <main class="hero">
         <div class="glass-card">
             <h1><span data-i18n="indexWelcome">Welcome to </span><span>MyPortfolio</span></h1>
-            <p class="subtitle" data-i18n="indexSubtitle">The fastest, most elegant way to build and manage your professional ATS-friendly resumes
+            <p class="subtitle" data-i18n="indexSubtitle">The fastest, most elegant way to build and manage your
+                professional ATS-friendly resumes
                 in minutes.</p>
 
             <div class="action-buttons">
@@ -62,7 +66,11 @@
     </main>
 
     <footer>
-        <p><strong>MyPortfolio</strong> &copy; 2025 EDDNOUB ALI. <span data-i18n="indexRights">All Rights Reserved.</span></p>
+        <p><strong>MyPortfolio</strong> &copy; 2025 <a href="https://alae-ed.github.io/ali-ed-portfolio/"
+                target="_blank" rel="noopener noreferrer"
+                style="color: #38bdf8; text-decoration: none; font-weight: bold; transition: opacity 0.2s;"
+                onmouseover="this.style.opacity='0.75'" onmouseout="this.style.opacity='1'">EDDNOUB ALI</a>. <span
+                data-i18n="indexRights">All Rights Reserved.</span></p>
     </footer>
 
     <!-- Modals -->
@@ -70,7 +78,7 @@
 
     <div class="modal" id="modal-how-it-works">
         <button class="modal-close" onclick="closeModals()">✕</button>
-        <h2 data-i18n="modalHowTitle">How It Works ✨</h2>
+        <h2 data-i18n="modalHowTitle">How It Works </h2>
         <p data-i18n="modalHowP">Creating your professional ATS-friendly resume is incredibly easy:</p>
         <ol style="text-align: left; margin: 15px 0 15px 25px; line-height: 1.8; color: #cbd5e1;">
             <li><strong data-i18n="modalHowLi1">Click "Create Portfolio" to start.</strong></li>
@@ -82,29 +90,38 @@
 
     <div class="modal" id="modal-features">
         <button class="modal-close" onclick="closeModals()">✕</button>
-        <h2 data-i18n="modalFeatTitle">Features 🚀</h2>
+        <h2 data-i18n="modalFeatTitle">Features </h2>
         <ul style="text-align: left; margin: 15px 0 15px 25px; line-height: 1.8; color: #cbd5e1;">
+            <li data-i18n="modalFeatLi5"><strong>AI-Powered:</strong> Enhance and structure your professional content
+                instantly using Artificial Intelligence.</li>
             <li data-i18n="modalFeatLi1"><strong>ATS-Optimized:</strong> Clean semantic layout robots can read.</li>
-            <li data-i18n="modalFeatLi2"><strong>100% Free & Local:</strong> Your data is saved securely in your browser.</li>
-            <li data-i18n="modalFeatLi3"><strong>Blazing Fast:</strong> No accounts, no waiting, instant PDF exports.</li>
-            <li data-i18n="modalFeatLi4"><strong>Multi-CV Management:</strong> Build and save multiple versions of your resume.</li>
+            <li data-i18n="modalFeatLi2"><strong>100% Free & Local:</strong> Your data is saved securely in your
+                browser.</li>
+            <li data-i18n="modalFeatLi3"><strong>Blazing Fast:</strong> No accounts, no waiting, instant PDF exports.
+            </li>
+            <li data-i18n="modalFeatLi4"><strong>Multi-CV Management:</strong> Build and save multiple versions of your
+                resume.</li>
         </ul>
     </div>
 
     <div class="modal" id="modal-support">
         <button class="modal-close" onclick="closeModals()">✕</button>
-        <h2 data-i18n="modalSupTitle">Support 💬</h2>
-        <p data-i18n="modalSupP">If you face any issues or have suggestions to improve MyPortfolio, we're here to help!</p>
+        <h2 data-i18n="modalSupTitle">Support </h2>
+        <p data-i18n="modalSupP">If you face any issues or have suggestions to improve MyPortfolio, we're here to help!
+        </p>
         <p style="margin-top: 15px; color: #cbd5e1;">
-            <strong>Email:</strong> [eddnoubali@gmail.com]<br>
-            <strong>Developer:</strong> <a href="https://www.linkedin.com/in/ali-eddnoub-1b2631375" target="_blank" rel="noopener noreferrer" style="color: #38bdf8; text-decoration: none; font-weight: bold;">EDDNOUB ALI</a>
+            <strong>Email:</strong> <a href="mailto:eddnoubali@gmail.com" style="color: #cbd5e1; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#f8fafc'" onmouseout="this.style.color='#cbd5e1'">myportfolio.support@gmail.com</a><br>
+            <strong>Developer:</strong> <a href="https://alae-ed.github.io/ali-ed-portfolio/" target="_blank"
+                rel="noopener noreferrer" style="color: #38bdf8; text-decoration: none; font-weight: bold;">EDDNOUB
+                ALI</a>
         </p>
     </div>
 
     <div class="modal" id="modal-privacy">
         <button class="modal-close" onclick="closeModals()">✕</button>
-        <h2 data-i18n="modalPrivTitle">Privacy & Security 🛡️</h2>
-        <p data-i18n="modalPrivP" style="line-height: 1.8; color: #cbd5e1;">Your data is 100% private. All information is saved ONLY in your browser's local storage. No data is sent to any server.</p>
+        <h2 data-i18n="modalPrivTitle">Privacy & Security </h2>
+        <p data-i18n="modalPrivP" style="line-height: 1.8; color: #cbd5e1;">Your data is 100% private. All information
+            is saved ONLY in your browser's local storage. No data is sent to any server.</p>
     </div>
 
     <script>

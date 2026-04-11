@@ -20,6 +20,7 @@ h1 {
     letter-spacing: -0.5px;
     background: linear-gradient(to right, #38bdf8, #818cf8);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
@@ -177,9 +178,267 @@ input:disabled, textarea:disabled, button:disabled, .add-btn:disabled {
 .checkbox-group input[type="checkbox"] { width: auto; accent-color: #38bdf8; transform: scale(1.2); }
 .checkbox-group label { color: #cbd5e1; font-weight: 500; cursor: pointer; }
 
-/* Responsive adjustments */
+/* ========== Template Picker ========== */
+.template-picker {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.tpl-pick-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.03);
+    border: 2px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 12px 10px 10px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.tpl-pick-card:hover {
+    border-color: rgba(168, 85, 247, 0.4);
+    background: rgba(168, 85, 247, 0.05);
+    transform: translateY(-2px);
+}
+
+.tpl-pick-card.tpl-pick-active {
+    border-color: #a855f7;
+    background: rgba(168, 85, 247, 0.1);
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2);
+}
+
+.tpl-pick-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+.tpl-pick-card.tpl-pick-active .tpl-pick-label { color: #c084fc; }
+
+/* Mini CV previews inside picker */
+.mini-pick {
+    width: 100%;
+    height: 95px;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+/* Shared mini elements */
+.mp-body { padding: 6px 7px; display: flex; flex-direction: column; gap: 3px; }
+.mp-name { width: 45%; height: 6px; border-radius: 2px; }
+.mp-title { width: 30%; height: 4px; border-radius: 2px; margin-top: 2px; }
+.mp-name-w { width: 50%; height: 6px; background: #f8fafc; border-radius: 2px; }
+.mp-line { height: 3px; border-radius: 1px; }
+.mp-line.s { width: 65%; }
+.mp-pill, .mp-pill-gold { display: inline-block; height: 5px; width: 18px; border-radius: 10px; }
+
+/* Classic mini */
+.mini-pick-classic { background: #fff; border: 1px solid #ddd; }
+.mini-pick-classic .mp-header { height: 22px; border-bottom: 2px solid #222; display: flex; flex-direction: column; justify-content: center; padding: 0 7px; }
+.mini-pick-classic .mp-name { background: #222; }
+.mini-pick-classic .mp-title { background: #aaa; }
+.mini-pick-classic .mp-section { height: 5px; background: #222; width: 38%; border-radius: 1px; margin-bottom: 1px; }
+.mini-pick-classic .mp-line { background: #ddd; }
+
+/* Modern mini */
+.mini-pick-modern { background: #fff; border: 1px solid #ddd; }
+.mini-pick-modern .mp-header-dark { height: 26px; background: linear-gradient(135deg,#1e293b,#0f172a); display: flex; align-items: center; padding: 0 7px; }
+.mini-pick-modern .mp-section-blue { height: 5px; background: #1d4ed8; width: 38%; border-radius: 0 3px 3px 0; border-left: 3px solid #2563eb; margin-bottom: 1px; }
+.mini-pick-modern .mp-line.blue { background: #bfdbfe; }
+.mini-pick-modern .mp-pill { background: #dbeafe; border-radius: 10px; }
+
+/* Executive mini */
+.mini-pick-executive { background: #fff; border: 1px solid #ddd; }
+.mini-pick-executive .mp-header-gold { height: 22px; border-bottom: 2px solid #b9975b; display: flex; flex-direction: column; justify-content: center; padding: 0 7px; }
+.mini-pick-executive .mp-name { background: #1a1a1a; }
+.mini-pick-executive .mp-section-gold { height: 4px; background: #555; width: 35%; border-bottom: 1px solid #b9975b; border-radius: 1px; margin-bottom: 2px; }
+.mini-pick-executive .mp-line { background: #e5e0d5; }
+.mini-pick-executive .mp-pill-gold { background: #f8f6f1; border: 1px solid #b9975b; border-radius: 2px; }
+
+
 @media (max-width: 600px) {
     .form { padding: 25px 20px; }
     fieldset { padding: 15px; }
     .date-row { flex-direction: column; }
+}
+
+/* ========== Language Cards ========== */
+.lang-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.lang-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 14px 16px;
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+.lang-card:hover {
+    border-color: rgba(56, 189, 248, 0.3);
+    background: rgba(56, 189, 248, 0.04);
+}
+
+.lang-card.lang-card-active {
+    border-color: rgba(56, 189, 248, 0.6);
+    background: rgba(56, 189, 248, 0.08);
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.1);
+}
+
+.lang-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.lang-flag {
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+.lang-name {
+    font-weight: 600;
+    color: #f1f5f9;
+    font-size: 0.95rem;
+    flex: 1;
+}
+
+/* Toggle Switch */
+.lang-toggle-label {
+    position: relative;
+    display: inline-block;
+    width: 38px;
+    height: 22px;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.lang-toggle-label input { opacity: 0; width: 0; height: 0; position: absolute; }
+
+.lang-toggle-slider {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 34px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: 0.3s;
+}
+
+.lang-toggle-slider::before {
+    content: "";
+    position: absolute;
+    height: 14px;
+    width: 14px;
+    left: 3px;
+    bottom: 3px;
+    background: #94a3b8;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.lang-toggle-label input:checked + .lang-toggle-slider {
+    background: linear-gradient(135deg, #38bdf8, #818cf8);
+    border-color: transparent;
+}
+
+.lang-toggle-label input:checked + .lang-toggle-slider::before {
+    transform: translateX(16px);
+    background: #fff;
+}
+
+/* Proficiency selector inside a lang card */
+.lang-proficiency {
+    margin-top: 10px;
+    animation: slideDown 0.25s ease;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.proficiency-select {
+    width: 100%;
+    padding: 7px 10px;
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 8px;
+    color: #38bdf8;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2338bdf8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    padding-right: 30px;
+}
+
+.proficiency-select:focus {
+    outline: none;
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+}
+
+.proficiency-select option {
+    background: #0f172a;
+    color: #f1f5f9;
+}
+
+/* Custom language row */
+.custom-lang-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    background: rgba(255,255,255,0.02);
+    border: 1px dashed rgba(255,255,255,0.15);
+    padding: 10px 14px;
+    border-radius: 10px;
+    animation: slideDown 0.2s ease;
+}
+
+.custom-lang-row .custom-lang-name {
+    flex: 1;
+    margin-bottom: 0 !important;
+    padding: 8px 12px;
+}
+
+.custom-lang-row .proficiency-select {
+    width: auto;
+    min-width: 130px;
+    flex-shrink: 0;
+}
+
+.custom-lang-row .remove-btn {
+    align-self: center;
+    padding: 6px 10px;
+    margin-top: 0;
+}
+
+#custom-langs-group { margin-top: 8px; }
+
+select:disabled, .proficiency-select:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .lang-cards-grid { grid-template-columns: 1fr 1fr; }
+    .custom-lang-row { flex-wrap: wrap; }
+    .custom-lang-row .proficiency-select { min-width: 100%; }
 }

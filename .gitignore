@@ -18,3 +18,7 @@ Thumbs.db
 node_modules/
 temp/
 tmp/
+
+# Sensitive 
+test-ai.js
+cloudflare-worker.js

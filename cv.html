@@ -10,10 +10,11 @@
         body {
             font-family: 'Outfit', Arial, sans-serif;
             margin: 0;
-            padding: 20px;
-            background-color: #f4f6f8;
+            padding: 30px 20px 60px;
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
             color: #212529;
             line-height: 1.4;
+            min-height: 100vh;
         }
         .a4-container {
             width: 800px;
@@ -125,9 +126,9 @@
             margin: 0;
             display: flex;
             flex-wrap: wrap;
-            gap: 12px;
+            gap: 10px;
         }
-        .skills-list li, .lang-list li {
+        .skills-list li {
             font-size: 14px;
             background: #eee;
             padding: 6px 12px;
@@ -135,49 +136,445 @@
             font-weight: 500;
             color: #333;
         }
+        /* Language item: name + level badge */
+        .lang-list li.lang-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #222;
+            border: 1px solid #e2e8f0;
+        }
+        .lang-item-name { font-weight: 600; }
+        .lang-item-level {
+            background: #dbeafe;
+            color: #1e40af;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 20px;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        .controls-wrapper {
+            max-width: 850px;
+            margin: 0 auto 30px auto;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 16px;
+            padding: 16px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
 
         .controls {
-            max-width: 850px;
-            margin: 0 auto 20px auto;
             display: flex;
+            flex-wrap: wrap;
             gap: 10px;
+            align-items: center;
         }
+
         button {
-            padding: 10px 20px;
-            font-size: 15px;
-            font-weight: bold;
+            padding: 10px 18px;
+            font-size: 14px;
+            font-weight: 600;
             color: white;
-            background-color: #3498db;
+            background-color: #3b82f6;
             border: none;
             cursor: pointer;
-            border-radius: 4px;
-            transition: 0.2s ease;
+            border-radius: 10px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.3);
+            font-family: 'Outfit', sans-serif;
         }
-        button:hover { background-color: #2980b9; }
-        #deleteBtn { background-color: #e74c3c; }
-        #deleteBtn:hover { background-color: #c0392b; }
-        #printBtn { background-color: #2ecc71; }
-        #printBtn:hover { background-color: #27ae60; }
+        button:hover { 
+            background-color: #2563eb; 
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.4);
+        }
+        
+        #homeBtn { background-color: #64748b; box-shadow: 0 4px 6px -1px rgba(100, 116, 139, 0.3); }
+        #homeBtn:hover { background-color: #475569; box-shadow: 0 10px 15px -3px rgba(100, 116, 139, 0.4); }
+        
+        #editBtn { background-color: #8b5cf6; box-shadow: 0 4px 6px -1px rgba(139, 92, 246, 0.3); }
+        #editBtn:hover { background-color: #7c3aed; box-shadow: 0 10px 15px -3px rgba(139, 92, 246, 0.4); }
+        
+        #downloadPdfBtn { background-color: #10b981; box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.3); }
+        #downloadPdfBtn:hover { background-color: #059669; box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.4); }
+        
+        #deleteBtn { background-color: #ef4444; box-shadow: 0 4px 6px -1px rgba(239, 68, 68, 0.3); }
+        #deleteBtn:hover { background-color: #dc2626; box-shadow: 0 10px 15px -3px rgba(239, 68, 68, 0.4); }
+
+        .cv-actions-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .cv-lang-switches {
+            display: flex;
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 4px;
+            gap: 4px;
+            border: 1px solid #e2e8f0;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+            align-items: center;
+        }
+        .cv-lang-switches span {
+            padding: 0 8px;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+        }
+        .cv-lang-switches button {
+            background-color: transparent;
+            color: #64748b;
+            box-shadow: none;
+            padding: 6px 14px;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 6px;
+        }
+        .cv-lang-switches button:hover, .cv-lang-switches button.active {
+            background-color: #ffffff;
+            color: #0f172a;
+            transform: none;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 850px) {
+            .controls-wrapper {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 16px;
+            }
+            .controls {
+                justify-content: center;
+            }
+            .cv-actions-right {
+                justify-content: space-between;
+                border-top: 1px solid #e2e8f0;
+                padding-top: 16px;
+                width: 100%;
+            }
+            button {
+                flex: 1 1 auto;
+                justify-content: center;
+            }
+            
+            #tplPanel {
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                right: auto;
+                bottom: auto;
+                transform: translate(-50%, -50%);
+                width: 90%;
+                max-width: 420px;
+                flex-direction: row;
+                z-index: 9999;
+                background: rgba(30, 41, 59, 0.95);
+                backdrop-filter: blur(12px);
+                box-shadow: 0 0 0 1000px rgba(0,0,0,0.4), 0 25px 50px -12px rgba(0,0,0,0.5); /* backdrop effect using box-shadow */
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .controls button span {
+                display: none;
+            }
+            #tplToggleBtn span {
+                display: none;
+            }
+            .cv-actions-right {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+            .tpl-switcher-wrap, .cv-lang-switches { 
+                justify-content: center; 
+                width: 100%; 
+            }
+            
+            #tplPanel {
+                flex-direction: column;
+                max-width: 320px;
+            }
+            
+            body { padding: 15px 10px 40px; }
+            .a4-container { padding: 20px; }
+        }
 
         @media print {
-            body { padding: 0; background: #fff; }
-            .a4-container { box-shadow: none; max-width: 100%; padding: 0; }
-            .controls { display: none; }
+            body { padding: 0; background: #fff; min-height: auto; }
+            .a4-container { box-shadow: none; max-width: 100%; padding: 0; margin: 0; }
+            .controls-wrapper, .hide-on-print { display: none !important; }
         }
+
+        /* =============================================
+           TEMPLATE: MODERN
+           ============================================= */
+        .template-modern header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            padding: 28px 30px;
+            margin: -30px -30px 28px -30px;
+            border-bottom: none;
+            border-radius: 0;
+        }
+        .template-modern h1 { color: #f8fafc; font-size: 30px; letter-spacing: 2px; }
+        .template-modern .title { color: #7dd3fc; font-size: 15px; margin-bottom: 14px; font-weight: 600; }
+        .template-modern .contact-info { color: #cbd5e1; }
+        .template-modern .contact-info strong { color: #94a3b8; }
+        .template-modern .contact-info > span:not(:last-child)::after { color: #334155; }
+        .template-modern .profile-pic { border-radius: 50%; border: 3px solid #38bdf8; margin-left: 25px; }
+        .template-modern .section-title {
+            color: #1d4ed8;
+            border-bottom: none;
+            border-left: 4px solid #2563eb;
+            padding-left: 10px;
+            background: #eff6ff;
+            padding: 5px 10px;
+            border-radius: 0 6px 6px 0;
+        }
+        .template-modern .item-title { color: #1e40af; }
+        .template-modern .item-date { color: #2563eb; font-style: normal; font-weight: 600; }
+        .template-modern .item-desc { border-left-color: #bfdbfe; }
+        .template-modern #resDisplay { border-left-color: #bfdbfe; color: #374151; }
+        .template-modern .skills-list li { background: #dbeafe; color: #1e40af; border-radius: 20px; font-weight: 600; }
+        .template-modern .lang-item { background: #eff6ff; border-color: #bfdbfe; }
+        .template-modern .lang-item-level { background: #1d4ed8; color: #fff; }
+
+        /* =============================================
+           TEMPLATE: EXECUTIVE
+           ============================================= */
+        .template-executive { font-family: 'Outfit', Georgia, serif; }
+        .template-executive header {
+            border-bottom: 2px solid #b9975b;
+            padding-bottom: 18px;
+            margin-bottom: 22px;
+        }
+        .template-executive h1 {
+            color: #1a1a1a;
+            font-size: 28px;
+            letter-spacing: 3px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+        .template-executive .title {
+            color: #b9975b;
+            font-size: 12px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+        .template-executive .contact-info { color: #555; font-size: 13px; }
+        .template-executive .contact-info > span:not(:last-child)::after { content: '•'; color: #b9975b; margin-left: 12px; }
+        .template-executive .contact-info strong { color: #b9975b; }
+        .template-executive .profile-pic { border-radius: 2px; border: 1px solid #e5e0d5; }
+        .template-executive .section-title {
+            font-size: 13px;
+            letter-spacing: 2.5px;
+            color: #1a1a1a;
+            border-bottom: 1px solid #b9975b;
+            padding-bottom: 6px;
+        }
+        .template-executive .section-title::before { content: '▪ '; color: #b9975b; }
+        .template-executive .item-title { color: #1a1a1a; font-weight: 700; font-size: 15px; }
+        .template-executive .item-date { color: #b9975b; font-style: normal; font-weight: 700; font-size: 13px; }
+        .template-executive .item-desc { border-left: 2px solid #b9975b; color: #444; }
+        .template-executive #resDisplay { border-left: 2px solid #b9975b; color: #444; }
+        .template-executive .skills-list li { background: #f8f6f1; color: #333; border: 1px solid #e5e0d5; border-radius: 2px; }
+        .template-executive .lang-item { background: #f8f6f1; border-color: #e5e0d5; }
+        .template-executive .lang-item-level { background: #b9975b; color: #fff; }
+
+        /* =============================================
+           TEMPLATE SWITCHER PANEL
+           ============================================= */
+        .tpl-switcher-wrap { position: relative; margin-left: auto; }
+        #tplToggleBtn {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            transition: 0.25s;
+            white-space: nowrap;
+        }
+        #tplToggleBtn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(99,102,241,0.4); }
+        #tplPanel {
+            display: none;
+            position: absolute;
+            top: calc(100% + 15px);
+            left: 50%;
+            right: auto;
+            transform: translateX(-50%);
+            background: #1e293b;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 14px;
+            padding: 16px;
+            gap: 12px;
+            flex-direction: row;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+            z-index: 1000;
+            width: 380px;
+        }
+        #tplPanel.open { display: flex; }
+        .tpl-card {
+            flex: 1;
+            background: #0f172a;
+            border: 2px solid rgba(255,255,255,0.08);
+            border-radius: 10px;
+            padding: 10px 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: center;
+        }
+        .tpl-card:hover { border-color: rgba(99,102,241,0.5); transform: translateY(-2px); }
+        .tpl-card.tpl-active { border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,0.25); }
+        .tpl-card-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 8px;
+            display: block;
+        }
+        .tpl-card.tpl-active .tpl-card-label { color: #818cf8; }
+
+        /* Mini CV Thumbnail previews (pure CSS) */
+        .mini-cv { width: 100%; height: 90px; border-radius: 5px; overflow: hidden; position: relative; }
+        /* Classic mini */
+        .mini-classic { background: #fff; border: 1px solid #ddd; }
+        .mini-classic .m-header { height: 22px; border-bottom: 2px solid #333; display: flex; align-items: center; padding: 0 6px; gap: 4px; }
+        .mini-classic .m-name { width: 40%; height: 6px; background: #222; border-radius: 2px; }
+        .mini-classic .m-title { width: 28%; height: 4px; background: #888; border-radius: 2px; margin-top: 2px; }
+        .mini-classic .m-body { padding: 5px 6px; display: flex; flex-direction: column; gap: 3px; }
+        .mini-classic .m-section { height: 5px; background: #111; width: 35%; border-radius: 1px; border-bottom: 1px solid #ccc; margin-bottom: 2px; }
+        .mini-classic .m-line { height: 3px; background: #ddd; border-radius: 1px; }
+        .mini-classic .m-line.s { width: 60%; }
+        /* Modern mini */
+        .mini-modern { background: #fff; border: 1px solid #ddd; }
+        .mini-modern .m-header { height: 26px; background: linear-gradient(135deg, #1e293b, #0f172a); display: flex; align-items: center; padding: 0 6px; }
+        .mini-modern .m-name { width: 45%; height: 6px; background: #f8fafc; border-radius: 2px; }
+        .mini-modern .m-body { padding: 5px 6px; display: flex; flex-direction: column; gap: 4px; }
+        .mini-modern .m-section { height: 5px; background: #1d4ed8; width: 35%; border-radius: 0 3px 3px 0; border-left: 3px solid #2563eb; }
+        .mini-modern .m-line { height: 3px; background: #bfdbfe; border-radius: 1px; }
+        .mini-modern .m-line.s { width: 65%; }
+        .mini-modern .m-pill { display: inline-block; height: 5px; width: 18px; background: #dbeafe; border-radius: 10px; }
+        /* Executive mini */
+        .mini-executive { background: #fff; border: 1px solid #ddd; }
+        .mini-executive .m-header { height: 22px; border-bottom: 2px solid #b9975b; display: flex; align-items: center; padding: 0 6px; }
+        .mini-executive .m-name { width: 45%; height: 6px; background: #1a1a1a; border-radius: 2px; }
+        .mini-executive .m-body { padding: 5px 6px; display: flex; flex-direction: column; gap: 3px; }
+        .mini-executive .m-section { height: 4px; background: #555; width: 30%; border-bottom: 1px solid #b9975b; border-radius: 1px; margin-bottom: 2px; }
+        .mini-executive .m-line { height: 3px; background: #e5e0d5; border-radius: 1px; }
+        .mini-executive .m-line.s { width: 60%; }
+        .mini-executive .m-pill { display: inline-block; height: 5px; width: 18px; background: #f8f6f1; border: 1px solid #e5e0d5; border-radius: 1px; }
     </style>
 </head>
 <body>
-    <div class="controls">
-        <button id="homeBtn" onclick="window.location.href='index.html'" style="background-color: #7f8c8d; color: #fff;">&#8592; Home</button>
-        <button id="editBtn">Edit Portfolio</button>
-        <button id="downloadPdfBtn" data-i18n="cvDownBtn">Download PDF</button>
-        <button id="deleteBtn" data-i18n="cvDeleteBtn">Delete Portfolio</button>
-        
-        <div class="cv-lang-switches" style="margin-left: auto; display: flex; gap: 8px; align-items: center;">
-            <span style="color: white; font-weight: bold; margin-left:15px; font-family:'Outfit';">CV Lang:</span>
-            <button onclick="setGlobalLanguage('en', false)" style="background-color: #2c3e50; padding: 8px 12px;">EN</button>
-            <button onclick="setGlobalLanguage('fr', false)" style="background-color: #2c3e50; padding: 8px 12px;">FR</button>
-            <button onclick="setGlobalLanguage('ar', false)" style="background-color: #2c3e50; padding: 8px 12px;">عربي</button>
+    <div class="controls-wrapper hide-on-print">
+        <div class="controls">
+            <button id="homeBtn" onclick="window.location.href='index.html'">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                <span data-i18n="cvHomeBtn" style="white-space: nowrap;">Home</span>
+            </button>
+            <button id="editBtn" onclick="window.location.href='index.html'">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                <span data-i18n="cvEditBtn" style="white-space: nowrap;">Edit Portfolio</span>
+            </button>
+            <button id="downloadPdfBtn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                <span data-i18n="cvDownBtn" style="white-space: nowrap;">Download PDF</span>
+            </button>
+            <button id="deleteBtn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
+                <span data-i18n="cvDeleteBtn" style="white-space: nowrap;">Delete Portfolio</span>
+            </button>
+        </div>
+
+        <div class="cv-actions-right">
+            <!-- Template Switcher -->
+            <div class="tpl-switcher-wrap">
+                <button id="tplToggleBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                    <span data-i18n="cvTemplate" style="white-space: nowrap;">Template</span>
+                </button>
+                <div id="tplPanel">
+                    <!-- Classic -->
+                    <div class="tpl-card tpl-active" data-tpl="classic" onclick="applyTemplate('classic')">
+                        <div class="mini-cv mini-classic">
+                            <div class="m-header"><div><div class="m-name"></div><div class="m-title"></div></div></div>
+                            <div class="m-body">
+                                <div class="m-section"></div>
+                                <div class="m-line"></div><div class="m-line s"></div>
+                                <div class="m-section" style="margin-top:4px"></div>
+                                <div class="m-line"></div><div class="m-line s"></div>
+                            </div>
+                        </div>
+                        <span class="tpl-card-label" data-i18n="tplClassic">Classic</span>
+                    </div>
+                    <!-- Modern -->
+                    <div class="tpl-card" data-tpl="modern" onclick="applyTemplate('modern')">
+                        <div class="mini-cv mini-modern">
+                            <div class="m-header"><div class="m-name"></div></div>
+                            <div class="m-body">
+                                <div class="m-section"></div>
+                                <div class="m-line"></div><div class="m-line s"></div>
+                                <div class="m-section" style="margin-top:4px"></div>
+                                <div style="display:flex;gap:3px;margin-top:2px"><div class="m-pill"></div><div class="m-pill"></div><div class="m-pill"></div></div>
+                            </div>
+                        </div>
+                        <span class="tpl-card-label" data-i18n="tplModern">Modern</span>
+                    </div>
+                    <!-- Executive -->
+                    <div class="tpl-card" data-tpl="executive" onclick="applyTemplate('executive')">
+                        <div class="mini-cv mini-executive">
+                            <div class="m-header"><div><div class="m-name"></div></div></div>
+                            <div class="m-body">
+                                <div class="m-section"></div>
+                                <div class="m-line"></div><div class="m-line s"></div>
+                                <div class="m-section" style="margin-top:4px"></div>
+                                <div style="display:flex;gap:3px;margin-top:2px"><div class="m-pill"></div><div class="m-pill"></div><div class="m-pill"></div></div>
+                            </div>
+                        </div>
+                        <span class="tpl-card-label" data-i18n="tplExecutive">Executive</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cv-lang-switches">
+                <span style="font-weight: 600; font-family:'Outfit'; display:flex; align-items:center;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.7;"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                </span>
+                <button onclick="setGlobalLanguage('en', false)">EN</button>
+                <button onclick="setGlobalLanguage('fr', false)">FR</button>
+                <button onclick="setGlobalLanguage('ar', false)">AR</button>
+            </div>
         </div>
     </div>
 
@@ -187,10 +584,10 @@
                 <h1 id="portfolioName">Name</h1>
                 <div class="title" id="jobTitleDisplay">Professional Title</div>
                 <div class="contact-info" id="contact-bar">
-                    <span id="tel-wrapper" style="display:none;"><strong style="color:#333;" data-i18n="cvPhone">Phone:</strong> <span id="tel"></span></span>
-                    <span id="email-wrapper" style="display:none;"><strong style="color:#333;" data-i18n="cvEmail">Email:</strong> <span id="email"></span></span>
-                    <span id="linkedin-wrapper" style="display:none;"><strong style="color:#333;" data-i18n="cvLinkedin">LinkedIn:</strong> <span id="linkedin"></span></span>
-                    <span id="address-wrapper" style="display:none;"><strong style="color:#333;" data-i18n="cvLocation">Location:</strong> <span id="address"></span></span>
+                    <span id="tel-wrapper" style="display:none;"><strong data-i18n="cvPhone">Phone:</strong> <span id="tel"></span></span>
+                    <span id="email-wrapper" style="display:none;"><strong data-i18n="cvEmail">Email:</strong> <span id="email"></span></span>
+                    <span id="linkedin-wrapper" style="display:none;"><strong data-i18n="cvLinkedin">LinkedIn:</strong> <span id="linkedin"></span></span>
+                    <span id="address-wrapper" style="display:none;"><strong data-i18n="cvLocation">Location:</strong> <span id="address"></span></span>
                 </div>
             </div>
             <img id="profilePicture" class="profile-pic" alt="Profile Picture">

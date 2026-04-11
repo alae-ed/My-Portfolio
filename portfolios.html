@@ -101,22 +101,75 @@
             transition: all 0.3s ease;
         }
 
-        .dropdown-content a {
-            text-decoration: none;
-            display: block;
-            padding: 12px 15px;
-            color: #cbd5e1;
+        .portfolio-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
             border-radius: 8px;
             transition: all 0.2s;
+            margin-bottom: 2px;
+        }
+
+        .portfolio-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .portfolio-item a.portfolio-link {
+            text-decoration: none;
+            display: block;
+            flex: 1;
+            padding: 12px 15px;
+            color: #cbd5e1;
             font-weight: 500;
             font-size: 1.05rem;
             text-align: left;
+            transition: all 0.2s;
         }
 
-        .dropdown-content a:hover {
-            background: rgba(255, 255, 255, 0.05);
+        .portfolio-item:hover a.portfolio-link {
             color: #fff;
             padding-left: 20px;
+        }
+
+        .portfolio-actions {
+            display: flex;
+            gap: 6px;
+            padding-right: 12px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        
+        .portfolio-item:hover .portfolio-actions {
+            opacity: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .portfolio-actions {
+                opacity: 1; /* Always visible on mobile */
+            }
+        }
+
+        .portfolio-actions button {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            padding: 6px;
+            border-radius: 6px;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .portfolio-actions button.edit-btn:hover {
+            color: #3b82f6;
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .portfolio-actions button.del-btn:hover {
+            color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
         }
 
         .dropdown:hover .dropdown-content,

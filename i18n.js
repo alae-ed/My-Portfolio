@@ -7,7 +7,7 @@ const globalTranslations = {
         indexHow: "How It Works",
         indexFeatures: "Features",
         indexSupport: "Support",
-        indexSubtitle: "The fastest, most elegant way to build and manage your professional ATS-friendly resumes in minutes.",
+        indexSubtitle: "The fastest, most elegant way to build and manage your professional ATS-friendly resumes in minutes, powered by Artificial Intelligence.",
         indexCreateBtn: "Create Portfolio",
         indexChooseBtn: "Choose Portfolio",
         indexRights: "All Rights Reserved.",
@@ -22,6 +22,7 @@ const globalTranslations = {
         modalFeatLi2: "100% Free & Local: Your data is saved securely in your browser.",
         modalFeatLi3: "Blazing Fast: No accounts, no waiting, instant PDF exports.",
         modalFeatLi4: "Multi-CV Management: Build and save multiple versions of your resume.",
+        modalFeatLi5: "AI-Powered: Enhance and structure your professional content instantly.",
         modalSupTitle: "Support ",
         modalSupP: "If you face any issues or have suggestions to improve MyPortfolio, we're here to help!",
         // Create
@@ -47,6 +48,13 @@ const globalTranslations = {
         legAdditional: "Additional Information",
         lblLanguages: "Languages:",
         lblAr: "Arabic", lblFr: "French", lblEn: "English",
+        btnAddLang: "+ Add Language",
+        phCustomLang: "Language name (e.g. Spanish)",
+        profBeginner: "Beginner",
+        profIntermediate: "Intermediate",
+        profAdvanced: "Advanced",
+        profFluent: "Fluent",
+        profNative: "Native (Mother tongue)",
         lblProfilePic: "Profile Picture:",
         btnSaveSubmit: "Create Portfolio",
         // Fillers
@@ -72,9 +80,14 @@ const globalTranslations = {
         cvEdu: "Education",
         cvSkills: "Skills & Competences",
         cvLang: "Languages",
+        cvHomeBtn: "Home",
         cvEditBtn: "Edit Portfolio",
         cvDownBtn: "Download PDF",
         cvDeleteBtn: "Delete Portfolio",
+        cvTemplate: "Template",
+        tplClassic: "Classic",
+        tplModern: "Modern",
+        tplExecutive: "Executive",
         cvLangLabel: "CV Default Language:",
         // Dynamic Placeholders
         phEduTitle: "Degree / Institution",
@@ -92,7 +105,21 @@ const globalTranslations = {
         msgDeleted: "Portfolio deleted successfully!",
         // Privacy
         modalPrivTitle: "Privacy & Security ",
-        modalPrivP: "Your data is 100% private. All information is saved ONLY in your browser's local storage. No data is sent to any server."
+        modalPrivP: "Your data is 100% private. All information is saved ONLY in your browser's local storage. No data is sent to any server.",
+        // AI Modal
+        btnAutoFill: "Auto-fill",
+        aiModalTitleText: "Enhance Text with AI",
+        aiModalHintText: "Type rough bullet points or ideas. The AI will rewrite them professionally.",
+        aiModalTitlePersonal: "Auto-fill Personal Info",
+        aiModalHintPersonal: "Type your story. Include your name, job title, and a brief description of yourself.",
+        aiModalTitleContact: "Auto-fill Contact Info",
+        aiModalHintContact: "Type your contact details freely (Email, Phone, Address, LinkedIn...).",
+        aiModalTitleBackground: "Auto-fill Background",
+        aiModalHintBackground: "Tell your professional story. Mention your degrees, dates, companies, and roles. The AI will extract everything.",
+        badgeAIPowered: "AI-Powered",
+        legSettings: "Resume Settings",
+        cvLangHint: "This language will be used to generate AI content and the final PDF layout.",
+        aiLangNote: "Tip: Write in any language you prefer! The AI will automatically translate and adapt it to match your CV language."
     },
     fr: {
         backHome: "← Retour à l'accueil",
@@ -100,7 +127,7 @@ const globalTranslations = {
         indexHow: "Comment ça marche",
         indexFeatures: "Fonctionnalités",
         indexSupport: "Support",
-        indexSubtitle: "Le moyen le plus rapide et élégant de créer et gérer vos CV professionnels en quelques minutes.",
+        indexSubtitle: "Le moyen le plus rapide et élégant de créer et gérer vos CV professionnels en quelques minutes, propulsé par l'Intelligence Artificielle.",
         indexCreateBtn: "Créer un Portfolio",
         indexChooseBtn: "Choisir un Portfolio",
         indexRights: "Tous droits réservés.",
@@ -115,6 +142,7 @@ const globalTranslations = {
         modalFeatLi2: "100% Gratuit et Local : Données sécurisées localement.",
         modalFeatLi3: "Ultra Rapide : Export PDF instantané.",
         modalFeatLi4: "Gestion Multi-CV : Sauvegardez plusieurs versions.",
+        modalFeatLi5: "Propulsé par l'IA : Améliorez et structurez votre contenu professionnel instantanément.",
         modalSupTitle: "Support ",
         modalSupP: "Si vous avez des suggestions pour améliorer MyPortfolio, nous sommes là !",
         createTitle: "Créez Votre Portfolio",
@@ -139,6 +167,13 @@ const globalTranslations = {
         legAdditional: "Informations Supplémentaires",
         lblLanguages: "Langues:",
         lblAr: "Arabe", lblFr: "Français", lblEn: "Anglais",
+        btnAddLang: "+ Ajouter une Langue",
+        phCustomLang: "Nom de la langue (ex. Espagnol)",
+        profBeginner: "Débutant",
+        profIntermediate: "Intermédiaire",
+        profAdvanced: "Avancé",
+        profFluent: "Courant",
+        profNative: "Natif (Langue maternelle)",
         lblProfilePic: "Photo de Profil:",
         btnSaveSubmit: "Créer le Portfolio",
         phName: "Prénom",
@@ -161,9 +196,14 @@ const globalTranslations = {
         cvEdu: "Éducation",
         cvSkills: "Compétences",
         cvLang: "Langues",
+        cvHomeBtn: "Accueil",
         cvEditBtn: "Modifier le Portfolio",
         cvDownBtn: "Télécharger PDF",
         cvDeleteBtn: "Supprimer le Portfolio",
+        cvTemplate: "Modèle",
+        tplClassic: "Classique",
+        tplModern: "Moderne",
+        tplExecutive: "Exécutif",
         cvLangLabel: "Langue par défaut du CV :",
         // Dynamic Placeholders
         phEduTitle: "Diplôme / Institution",
@@ -181,7 +221,21 @@ const globalTranslations = {
         msgDeleted: "Portfolio supprimé avec succès !",
         // Privacy
         modalPrivTitle: "Confidentialité ",
-        modalPrivP: "Vos données هستند 100% privées. Toutes les informations sont enregistrées UNIQUEMENT dans le stockage local de votre navigateur. Aucune donnée n'est envoyée à un serveur."
+        modalPrivP: "Vos données sont 100% privées. Toutes les informations sont enregistrées UNIQUEMENT dans le stockage local de votre navigateur. Aucune donnée n'est envoyée à un serveur.",
+        // AI Modal
+        btnAutoFill: "Remplissage",
+        aiModalTitleText: "Améliorer avec l'IA",
+        aiModalHintText: "Tapez vos idées brutes. L'IA les réécrira professionnellement.",
+        aiModalTitlePersonal: "Remplir Infos Personnelles",
+        aiModalHintPersonal: "Tapez votre histoire. Incluez votre nom, votre poste et une brève description.",
+        aiModalTitleContact: "Remplir Contacts",
+        aiModalHintContact: "Tapez librement vos coordonnées (E-mail, Téléphone, Adresse, LinkedIn...).",
+        aiModalTitleBackground: "Remplir Expériences",
+        aiModalHintBackground: "Racontez votre parcours. Mentionnez vos diplômes, dates, entreprises et rôles.",
+        badgeAIPowered: "Propulsé par l'IA",
+        legSettings: "Paramètres du CV",
+        cvLangHint: "Cette langue sera utilisée pour générer le contenu IA et le PDF final.",
+        aiLangNote: "Astuce : Écrivez dans n'importe quelle langue ! L'IA traduira et adaptera automatiquement le texte à la langue de votre CV."
     },
     ar: {
         backHome: "← للرئيسية",
@@ -189,7 +243,7 @@ const globalTranslations = {
         indexHow: "كيف يعمل الموقع",
         indexFeatures: "المَيْزات",
         indexSupport: "الدعم الفني",
-        indexSubtitle: "الطريقة الأسرع والأكثر أناقة لبناء وإدارة سيرتك الذاتية الاحترافية المتوافقة مع أنظمة (ATS).",
+        indexSubtitle: "الطريقة الأسرع والأكثر أناقة لبناء وإدارة سيرتك الذاتية المتوافقة مع أنظمة (ATS)، مدعومة بالذكاء الاصطناعي.",
         indexCreateBtn: "إنشاء بورتفوليو",
         indexChooseBtn: "اختيار بورتفوليو",
         indexRights: "جميع الحقوق محفوظة.",
@@ -204,6 +258,7 @@ const globalTranslations = {
         modalFeatLi2: "مجاني ومحلي: تُحفظ بياناتك بأمان في متصفحك.",
         modalFeatLi3: "سريع جداً: بدون أي حسابات.",
         modalFeatLi4: "إدارة متقدمة: اصنع أكثر من سيرة.",
+        modalFeatLi5: "الذكاء الاصطناعي: قم بصياغة وتحسين نصوصك باحترافية وفي ثوانٍ معدودة.",
         modalSupTitle: "الدعم الفني ",
         modalSupP: "إذا واجهت أي مشكلة نحن هنا للمساعدة!",
         createTitle: "إنشاء البورتفوليو",
@@ -228,6 +283,13 @@ const globalTranslations = {
         legAdditional: "معلومات إضافية",
         lblLanguages: "اللغات:",
         lblAr: "العربية", lblFr: "الفرنسية", lblEn: "الإنجليزية",
+        btnAddLang: "+ إضافة لغة",
+        phCustomLang: "اسم اللغة (مثلاً الإسبانية)",
+        profBeginner: "مبتدئ",
+        profIntermediate: "متوسط",
+        profAdvanced: "متقدم",
+        profFluent: "طليق",
+        profNative: "لغة الأم",
         lblProfilePic: "الصورة الشخصية:",
         btnSaveSubmit: "إنشاء البورتفوليو",
         phName: "الاسم",
@@ -250,9 +312,14 @@ const globalTranslations = {
         cvEdu: "التعليم",
         cvSkills: "المهارات والكفاءات",
         cvLang: "اللغات",
+        cvHomeBtn: "الرئيسية",
         cvEditBtn: "تعديل",
         cvDownBtn: "تحميل PDF",
         cvDeleteBtn: "حذف البورتفوليو",
+        cvTemplate: "القالب",
+        tplClassic: "كلاسيكي",
+        tplModern: "حديث",
+        tplExecutive: "تنفيذي",
         cvLangLabel: "اللغة الافتراضية للسيرة الذاتية:",
         // Dynamic Placeholders
         phEduTitle: "الشهادة / المؤسسة التعليمية",
@@ -270,7 +337,21 @@ const globalTranslations = {
         msgDeleted: "تم حذف البورتفوليو بنجاح!",
         // Privacy
         modalPrivTitle: "الخصوصية والأمان ",
-        modalPrivP: "بياناتك خاصة بنسبة 100%. يتم حفظ جميع المعلومات وفقط في ذاكرة متصفحك المحلية. لا يتم إرسال أي بيانات إلى أي خادم خارجي."
+        modalPrivP: "بياناتك خاصة بنسبة 100%. يتم حفظ جميع المعلومات وفقط في ذاكرة متصفحك المحلية. لا يتم إرسال أي بيانات إلى أي خادم خارجي.",
+        // AI Modal
+        btnAutoFill: "التعبئة السحرية",
+        aiModalTitleText: "تحسين النص بالذكاء الاصطناعي",
+        aiModalHintText: "اكتب رؤوس أقلام أو أفكار غير مرتبة، وسيقوم الذكاء الاصطناعي بصياغتها باحترافية.",
+        aiModalTitlePersonal: "استخراج المعلومات الشخصية",
+        aiModalHintPersonal: "اكتب قصتك بحرية. اذكر اسمك، مسماك الوظيفي، ونبذة قصيرة عنك.",
+        aiModalTitleContact: "استخراج معلومات التواصل",
+        aiModalHintContact: "اكتب تفاصيل التواصل كيفما شئت (الإيميل، الهاتف، العنوان، لينكد إن...).",
+        aiModalTitleBackground: "استخراج البيانات التعليمية والمهنية",
+        aiModalHintBackground: "احكِ مسيرتك. اذكر شهاداتك، تواريخك، الشركات التي عملت بها، والأدوار التي قمت بها وسنقوم بتوزيعها.",
+        badgeAIPowered: "مدعوم بالذكاء الاصطناعي",
+        legSettings: "إعدادات السيرة الذاتية",
+        cvLangHint: "سيتم استخدام هذه اللغة لتوليد نصوص الذكاء الاصطناعي وهيكل الـ PDF النهائي.",
+        aiLangNote: "تلميح: اكتب قصتك بأي لغة تتقنها بحرية! سيقوم الذكاء الاصطناعي بترجمتها وصياغتها لتطابق لغة السيرة الذاتية التي اخترتها."
     }
 };
 
@@ -291,6 +372,20 @@ function setGlobalLanguage(lang, persist = true) {
         const key = el.getAttribute('data-i18n-placeholder');
         if (dict[key]) el.setAttribute('placeholder', dict[key]);
     });
+
+    // Apply proficiency option labels (data-i18n-opt)
+    document.querySelectorAll('[data-i18n-opt]').forEach(el => {
+        const key = el.getAttribute('data-i18n-opt');
+        if (dict[key]) el.textContent = dict[key];
+    });
+
+    // Update placeholder on custom language name inputs
+    const phCustomLang = dict['phCustomLang'];
+    if (phCustomLang) {
+        document.querySelectorAll('.custom-lang-name').forEach(el => {
+            el.setAttribute('placeholder', phCustomLang);
+        });
+    }
 
     // Apply RTL/LTR to body
     if (lang === 'ar') {
@@ -322,6 +417,15 @@ function setGlobalLanguage(lang, persist = true) {
     // Update Floating Widget display if it exists
     const widgetDisplay = document.getElementById('currentLangDisplay');
     if (widgetDisplay) widgetDisplay.textContent = lang.toUpperCase();
+
+    // Fix sticky hover on mobile by forcing a quick reflow
+    const dropdown = document.getElementById('langDropdown');
+    if (dropdown) {
+        dropdown.style.display = 'none';
+        setTimeout(() => {
+            dropdown.style.display = '';
+        }, 50);
+    }
 }
 
 function injectLanguageWidget() {

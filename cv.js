@@ -21,6 +21,40 @@ document.addEventListener("DOMContentLoaded", () => {
     if (data.cvLang && typeof window.setGlobalLanguage === 'function') {
         window.setGlobalLanguage(data.cvLang, false);
     }
+
+    // ── Template Engine ──────────────────────────────────────
+    const TEMPLATES = ['classic', 'modern', 'executive'];
+
+    window.applyTemplate = function(name) {
+        if (!TEMPLATES.includes(name)) name = 'classic';
+        const rc = document.getElementById('resume-content');
+        // remove any existing template classes
+        TEMPLATES.filter(t => t !== 'classic').forEach(t => rc.classList.remove('template-' + t));
+        if (name !== 'classic') rc.classList.add('template-' + name);
+        // update active card
+        document.querySelectorAll('.tpl-card').forEach(c => {
+            c.classList.toggle('tpl-active', c.dataset.tpl === name);
+        });
+        // persist to localStorage
+        data.selectedTemplate = name;
+        try { localStorage.setItem(portfolioKey, JSON.stringify(data)); } catch(e) {}
+        // close panel
+        document.getElementById('tplPanel')?.classList.remove('open');
+    };
+
+    // Apply saved template on load
+    applyTemplate(data.selectedTemplate || 'classic');
+
+    // Toggle panel open/close
+    document.getElementById('tplToggleBtn')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        document.getElementById('tplPanel').classList.toggle('open');
+    });
+    // Close when clicking outside
+    document.addEventListener('click', () => {
+        document.getElementById('tplPanel')?.classList.remove('open');
+    });
+    // ─────────────────────────────────────────────────────────
     
     // Header Info
     document.getElementById('portfolioName').textContent = `${data.nom || ''} ${data.prenom || ''}`.trim() || 'Unnamed';
@@ -126,7 +160,58 @@ document.addEventListener("DOMContentLoaded", () => {
     renderArray('exp-section', 'exp-display', data.exp, false);
     renderArray('edu-section', 'edu-display', data.edu, false);
     renderArray('skills-section', 'competence-display', data.competence, true);
-    renderArray('lang-section', 'langues-display', data.langues, true);
+    // Proficiency level translation map (stored as English keys → displayed in CV language)
+    const proficiencyMap = {
+        en: {
+            Beginner:     'Beginner',
+            Intermediate: 'Intermediate',
+            Advanced:     'Advanced',
+            Fluent:       'Fluent',
+            Native:       'Native'
+        },
+        fr: {
+            Beginner:     'Débutant',
+            Intermediate: 'Intermédiaire',
+            Advanced:     'Avancé',
+            Fluent:       'Courant',
+            Native:       'Langue maternelle'
+        },
+        ar: {
+            Beginner:     'مبتدئ',
+            Intermediate: 'متوسط',
+            Advanced:     'متقدم',
+            Fluent:       'طليق',
+            Native:       'لغة الأم'
+        }
+    };
+
+    // Translate a stored English level key to the CV display language
+    function translateLevel(levelKey, cvLang) {
+        const map = proficiencyMap[cvLang] || proficiencyMap['en'];
+        return map[levelKey] || levelKey;
+    }
+
+    // Dedicated language renderer with proficiency badges
+    function renderLanguages(sectionId, displayId, list) {
+        const sectionEl = document.getElementById(sectionId);
+        const displayEl = document.getElementById(displayId);
+        if (!list || list.length === 0) { sectionEl.style.display = 'none'; return; }
+        sectionEl.style.display = 'block';
+        const cvLang = data.cvLang || 'en';
+        let html = '';
+        list.forEach(item => {
+            const name = (typeof item === 'string') ? item : (item.name || '');
+            const rawLevel = (typeof item === 'object' && item.level) ? item.level : '';
+            const displayLevel = rawLevel ? translateLevel(rawLevel, cvLang) : '';
+            if (!name) return;
+            html += `<li class="lang-item">
+                <span class="lang-item-name">${name}</span>
+                ${displayLevel ? `<span class="lang-item-level">${displayLevel}</span>` : ''}
+            </li>`;
+        });
+        displayEl.innerHTML = html;
+    }
+    renderLanguages('lang-section', 'langues-display', data.langues);
 
     // Button Events
     const printBtn = document.getElementById('downloadPdfBtn');
